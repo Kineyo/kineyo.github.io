@@ -2,67 +2,153 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" sizes="32x32" href="assets/img/kofu-lab.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>$Kofu.Lab | Lite</title>
+    <title>Kofu.Lab | Lite</title>
     <style>
-        body {background: #fff; color: #000; font-family: sans-serif; padding: 12px; margin: 0;}
-        header, section {margin-bottom: 16px; border-bottom: 2px solid #000; padding-bottom: 12px;}
-        h1 { text-align: center; align-items: center; }
-        p { margin: 0 0 4px 0; font-size: 0.95rem; }
-        ul, ol { padding-left: 20px; }
-        li { margin-bottom: 6px; font-size: 0.9rem; }
-        select, textarea, button {width: 100%; padding: 8px; margin-top: 4px; margin-bottom: 12px; font-size: 0.95rem; line-height: 1.3;border: 1px solid #000;background: #fff; color: #000; resize: vertical;}
-        button {padding: 8px 12px; font-size: 0.95rem; cursor: pointer;}
+        body {
+            background: #fff;
+            color: #000;
+            font-family: sans-serif;
+            padding: 12px;
+            margin: 0 auto;
+            max-width: 680px;
+        }
+        header,
+        section {
+            margin-bottom: 16px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 12px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 4px;
+        }
+        p {
+            margin: 0 0 6px 0;
+            font-size: 0.95rem;
+        }
+        .alt-link {
+            display: inline-block;
+            margin-top: 6px;
+            color: #000;
+            font-size: 0.9rem;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+        select,
+        textarea,
+        button {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 8px;
+            margin-top: 4px;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            line-height: 1.3;
+            border: 1px solid #000;
+            background: #fff;
+            color: #000;
+            resize: vertical;
+        }
+        button {
+            padding: 10px 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        :focus-visible {
+            outline: 2px solid #000;
+            outline-offset: 2px;
+        }
     </style>
 </head>
 <body>
     <header>
         <h1>Kofu.Lab</h1>
-        <p>Entrega de Trabajos digitales</p>
+        <p>Entrega de trabajos digitales (Versión Lite)</p>
+        <a href="Kofu_Premium.html" class="alt-link">Ir a versión completa con muestras</a>
     </header>
 
     <section>
-        <h2>Precios Base:</h2>
+        <h2>Trabajos Disponibles y Precios Base:</h2>
         <ul>
-            <li><strong>Urgente (1 hora):</strong> $60 MXN (agregado a el precio)</li>
-            <li><strong>Archivo de Office simple (Publisher, PowerPoint, Word, Excel)</strong> $100 MXN</li>
-            <li><strong>Archivo de Office Complejo (Publisher, PowerPoint, Word, Excel) </strong> $200 MXN</li>
-            <li><strong>Otro Tipo de trabajo digital</strong> $50 - $200</li>
-        </ul> 
+            <li><strong>Urgente (1 hora):</strong> +$60 MXN (agregado al precio base)</li>
+            <li><strong>Ofimática simple (Word, Excel, PowerPoint, Publisher):</strong> $100 MXN</li>
+            <li><strong>Ofimática compleja (Word APA, Excel con gráficas, PowerPoint completo):</strong> $200 MXN</li>
+            <li><strong>Bases de datos Access / LibreOffice Base (.accdb / .odb):</strong> desde $120 MXN</li>
+            <li><strong>Proyectos Transversales, PAEC o Juego Educativo Simple:</strong> a cotizar según rúbrica</li>
+            <li><strong>Avatares con IA, animaciones cortas, video con IA o música/audio:</strong> a cotizar</li>
+            <li><strong>Página web simple (HTML, CSS, JS) u otro trabajo digital:</strong> $50 - $200+ MXN</li>
+        </ul>
     </section>
+
     <section>
         <h2>Enviar Pedido por WhatsApp:</h2>
-        <p>Se generará un texto que se deberá enviar a WhatsApp automáticamente para que se agilice el trabajo.</p>
-        <form onsubmit="sendForm(event)">
-            <label for="mat">1. Elige Materia:</label>
+        <p>Se generará un mensaje automático para agilizar tu cotización por WhatsApp.</p>
+        <form id="liteOrderForm">
+            <label for="Tipo">1. Elige el tipo de trabajo:</label>
             <select id="Tipo" required>
                 <option value="" disabled selected>Selecciona una opción...</option>
-                <option value="Word">Word</option>
-                <option value="Excel">Excel</option>
-                <option value="PowerPoint">PowerPoint</option>
-                <option value="Publisher">Publisher/Triptico</option>
-                <option value="Canva/Triptico">Canva/Triptico</option>
-                <option value="Canva/Presentación">Presentacion PDF</option>
-                <option value="Proyecto Transversal">Proyecto Transversal</option>
-                <option value="Proyecto Transversal Urgente">Proyecto Transversal (Urgente)</option>
-                <option value="Otro Servicio">Otro</option>
-                <option value="Otro Servicio Urgente">Otro (Trabajo urgente)</option>
+                <optgroup label="Ofimática y Bases de Datos">
+                    <option value="Word / Formato APA">Word / Formato APA</option>
+                    <option value="Excel (.xlsx)">Excel (.xlsx - tablas, fórmulas y gráficas)</option>
+                    <option value="PowerPoint / Presentación PDF">PowerPoint / Presentación PDF</option>
+                    <option value="Access (.accdb)">Access (.accdb)</option>
+                    <option value="LibreOffice Base (.odb)">LibreOffice Base (.odb)</option>
+                    <option value="Publisher / Tríptico / Canva">Publisher / Tríptico / Canva</option>
+                </optgroup>
+                <optgroup label="Proyectos Escolares y PAEC">
+                    <option value="Proyecto Transversal">Proyecto Transversal</option>
+                    <option value="Proyecto Transversal (Urgente)">Proyecto Transversal (Urgente)</option>
+                    <option value="Proyecto PAEC">Proyecto PAEC</option>
+                    <option value="Juego Educativo Simple (Transversal / PAEC)">Juego Educativo Simple (Transversal / PAEC)</option>
+                </optgroup>
+                <optgroup label="Multimedia, Audio e IA">
+                    <option value="Avatar con IA">Avatar con IA</option>
+                    <option value="Animación Simple">Animación Simple</option>
+                    <option value="Video con IA / Edición Simple">Video con IA / Edición Simple</option>
+                    <option value="Música / Audio para Proyecto">Música / Audio para Proyecto</option>
+                </optgroup>
+                <optgroup label="Web y Otros">
+                    <option value="Página Web Simple (HTML, CSS y JS)">Página Web Simple (HTML, CSS y JS)</option>
+                    <option value="Matemáticas / Cónicas ($60)">Matemáticas / Cónicas ($60)</option>
+                    <option value="Otro Servicio">Otro</option>
+                    <option value="Otro Servicio (Urgente)">Otro (Trabajo urgente)</option>
+                </optgroup>
             </select>
 
-            <label for="det">2. ¿Qué debe llevar la tarea?:</label>
-            <textarea id="det" rows="4" placeholder="Instrucciones del profesor..." required></textarea>
+            <label for="det">2. ¿Qué debe llevar el trabajo?:</label>
+            <textarea id="det" rows="4" placeholder="Instrucciones del profesor, fecha límite o rúbrica..." required></textarea>
             <button type="submit">SOLICITAR AHORA</button>
         </form>
     </section>
+
     <script>
-        function sendForm(e) {
-            e.preventDefault();
-            var num = "+525631043801";
-            var m = document.getElementById('Tipo').value;
-            var d = document.getElementById('det').value;
-            var txt = "Kofu.Lab LITE:\n- Materia: " + m + "\n- Detalles: " + d;
-            window.location.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(txt);
-        }
+        (function () {
+            'use strict';
+            const form = document.getElementById('liteOrderForm');
+            if (!form) {
+                return;
+            }
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const num = '525631043801';
+                const m = document.getElementById('Tipo').value;
+                const d = document.getElementById('det').value.trim();
+                const txt = 'Kofu.Lab LITE:\n- Servicio: ' + m + '\n- Detalles: ' + d;
+                window.location.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(txt);
+            });
+        })();
     </script>
 </body>
 </html>

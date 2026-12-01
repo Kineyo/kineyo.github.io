@@ -2,18 +2,21 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/x-icon" sizes="32x32" href="imgs/Kofu_lab.ico">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>$Kofu.Lab | Premium</title>
+    <link rel="icon" type="image/x-icon" sizes="32x32" href="assets/img/kofu-lab.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kofu.Lab | Servicios Digitales</title>
     <style>
         :root {
-            --bg-main: #0f0e12;
-            --bg-card: #1c1a22;
-            --accent-light: #9b5de5;
-            --accent-glow: rgba(155, 93, 229, 0.4);
-            --accent-dark: #5a189a;
-            --text-main: #ffffff;
-            --text-muted: #a0a0a5;
+            --bg-main: #050507;
+            --bg-surface: #0c0c10;
+            --bg-elevated: #141419;
+            --border: #23232b;
+            --border-strong: #363642;
+            --text-main: #f4f4f5;
+            --text-muted: #9ca3af;
+            --accent: #e4e4e7;
+            --accent-cta: #f4f4f5;
+            --accent-cta-text: #09090b;
         }
 
         * {
@@ -27,229 +30,607 @@
         body {
             background-color: var(--bg-main);
             color: var(--text-main);
-            padding: 20px 16px;
+            padding: 32px 16px 48px;
             overflow-x: hidden;
-            animation: fadeInBody 0.6s ease-out;
+            line-height: 1.55;
         }
 
-        @keyframes fadeInBody {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        .page-wrap {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
         }
 
         header {
             text-align: center;
-            margin-bottom: 28px;
-            position: relative;
+            padding-bottom: 24px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+            background: var(--bg-surface);
         }
 
         header h1 {
-            font-size: 2.4rem;
-            color: #ffffff;
-            text-shadow: 0 0 10px var(--accent-glow), 0 0 20px var(--accent-glow);
-            animation: pulseGlow 2s infinite alternate;
-        }
-
-        @keyframes pulseGlow {
-            from { text-shadow: 0 0 8px var(--accent-glow); }
-            to { text-shadow: 0 0 18px var(--accent-light); }
+            font-size: clamp(2rem, 4.5vw, 2.75rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
         }
 
         header p {
-            font-size: 0.95rem;
+            font-size: 0.98rem;
             color: var(--text-muted);
             margin-top: 6px;
         }
 
-        /* Enlace rápido a versión ligera */
-        .lite-link {
-            display: block;
-            text-align: center;
-            color: var(--accent-light);
-            text-decoration: none;
-            font-size: 0.85rem;
-            margin-bottom: 20px;
-            font-weight: bold;
-        }
-
-        .services-grid {
+        .lite-bar {
             display: flex;
-            flex-direction: column;
-            gap: 16px;
+            justify-content: center;
             margin-bottom: 32px;
         }
 
-        .card {
-            background: linear-gradient(145deg, #1c1a22, #141218);
-            border-left: 5px solid var(--accent-light);
-            padding: 20px;
-            border-radius: 12px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            position: relative;
-            overflow: hidden;
+        .lite-link {
+            display: inline-block;
+            color: var(--text-main);
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
         }
 
-        .card:active {
-            transform: scale(0.97);
-            box-shadow: 0 4px 10px var(--accent-glow);
+        .lite-link:hover {
+            border-color: var(--border-strong);
+            background: var(--bg-elevated);
+        }
+
+        .section-heading {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .section-sub {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 42px;
+        }
+
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .card:hover {
+            border-color: var(--border-strong);
+            background: var(--bg-elevated);
         }
 
         .card h3 {
-            font-size: 1.25rem;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: var(--text-main);
             margin-bottom: 6px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
         }
 
         .card p {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--text-muted);
         }
 
-        .price {
-            font-size: 1.3rem;
-            font-weight: 800;
-            color: #ffffff;
-            background: var(--accent-dark);
-            padding: 4px 10px;
-            border-radius: 20px;
-            border: 1px solid var(--accent-light);
-            display: inline-block;
-            margin-top: 12px;
+        .samples-section {
+            margin-bottom: 42px;
+        }
+
+        .samples-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .sample-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .sample-media {
+            background: #09090c;
+            border-bottom: 1px solid var(--border);
+            aspect-ratio: 16 / 10;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sample-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .sample-media.is-portrait img {
+            object-fit: contain;
+            padding: 8px;
+        }
+
+        .sample-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .sample-tag {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .sample-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .sample-desc {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            flex: 1;
+        }
+
+        .sample-zoom-btn {
+            align-self: flex-start;
+            margin-top: 8px;
+            padding: 6px 12px;
+            background: var(--bg-elevated);
+            color: var(--text-main);
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .sample-zoom-btn:hover {
+            background: #1d1d24;
         }
 
         .form-section {
-            background-color: var(--bg-card);
-            padding: 24px 20px;
-            border-radius: 16px;
-            border: 1px solid rgba(155, 93, 229, 0.15);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            background-color: var(--bg-surface);
+            padding: 28px 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
         }
 
         .form-section h2 {
-            font-size: 1.4rem;
-            margin-bottom: 18px;
+            font-size: 1.35rem;
+            margin-bottom: 6px;
             text-align: center;
         }
 
-        .form-group { margin-bottom: 18px; }
+        .form-note {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
 
         label {
             display: block;
             margin-bottom: 8px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--accent-light);
+            letter-spacing: 0.6px;
+            color: var(--accent);
+            font-weight: 600;
         }
 
-        input, textarea, select {
+        textarea,
+        select {
             width: 100%;
-            padding: 14px;
-            background-color: #121116;
-            border: 2px solid #2d2936;
-            color: #fff;
-            border-radius: 10px;
-            font-size: 1rem;
-            transition: border-color 0.2s;
+            padding: 13px 14px;
+            background-color: #070709;
+            border: 1px solid var(--border-strong);
+            color: var(--text-main);
+            border-radius: 8px;
+            font-size: 0.98rem;
+            transition: border-color 0.2s ease;
         }
 
-        input:focus, textarea:focus, select:focus {
+        textarea:focus,
+        select:focus {
             outline: none;
-            border-color: var(--accent-light);
-            background-color: #16141c;
+            border-color: var(--accent);
+            background-color: #09090d;
         }
 
         .btn-submit {
-            background: linear-gradient(90deg, var(--accent-dark), var(--accent-light));
-            color: white;
-            border: none;
+            background: var(--accent-cta);
+            color: var(--accent-cta-text);
+            border: 1px solid var(--accent-cta);
             width: 100%;
-            padding: 16px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            border-radius: 10px;
+            padding: 15px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 8px;
             cursor: pointer;
-            box-shadow: 0 4px 15px var(--accent-glow);
-            transition: transform 0.1s;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .btn-submit:hover {
+            background: #ffffff;
         }
 
         .btn-submit:active {
-            transform: scale(0.95);
+            transform: scale(0.98);
+        }
+
+        dialog.preview-dialog {
+            margin: auto;
+            max-width: min(92vw, 880px);
+            max-height: 90vh;
+            background: var(--bg-surface);
+            color: var(--text-main);
+            border: 1px solid var(--border-strong);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        dialog.preview-dialog::backdrop {
+            background: rgba(0, 0, 0, 0.82);
+        }
+
+        .dialog-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .dialog-close {
+            background: var(--bg-elevated);
+            color: var(--text-main);
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .dialog-img {
+            display: block;
+            max-width: 100%;
+            max-height: 75vh;
+            margin: 0 auto;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 820px) {
+            .services-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .services-grid,
+            .samples-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-section {
+                padding: 22px 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition: none !important;
+            }
         }
     </style>
 </head>
 <body>
+    <div class="page-wrap">
+        <header>
+            <span class="brand-tag">Servicios Digitales</span>
+            <h1>Kofu.Lab</h1>
+            <p>Entrega de tareas, ofimática, bases de datos, multimedia y proyectos escolares</p>
+        </header>
 
-    <header>
-        <h1>Kofu.Lab</h1>
-        <p>Venta de Tareas y Proyectos Urgente Digitales</p>
-    </header>
+        <div class="lite-bar">
+            <a href="Kofu_lite.html" class="lite-link">¿Poca señal? Entra aquí (Versión Texto Rápido)</a>
+        </div>
 
-    <a href="lite.html" class="lite-link">Poca señal? Entra aquí (Versión Texto Rápido)</a>
+        <main>
+            <section aria-labelledby="servicios-titulo">
+                <h2 id="servicios-titulo" class="section-heading">Tipos de Trabajos</h2>
+                <p class="section-sub">Opciones prácticas adaptadas a entregas diarias, proyectos transversales y PAEC.</p>
+                <div class="services-grid">
+                    <article class="card">
+                        <h3>📄 Word y Formato APA</h3>
+                        <p>Documentos, reportes, ensayos y portadas ordenadas con formato APA listo para entregar.</p>
+                    </article>
+                    <article class="card">
+                        <h3>📊 Excel (.xlsx)</h3>
+                        <p>Tablas limpias, fórmulas básicas e intermedias, totales y gráficas listas para reporte.</p>
+                    </article>
+                    <article class="card">
+                        <h3>🖥️ PowerPoint y PDF</h3>
+                        <p>Presentaciones claras y sobrias en PowerPoint o Canva exportadas en PPTX y PDF.</p>
+                    </article>
+                    <article class="card">
+                        <h3>🗄️ Access y Base (.accdb / .odb)</h3>
+                        <p>Tablas relacionadas, formularios sencillos y consultas básicas en Access o LibreOffice Base.</p>
+                    </article>
+                    <article class="card">
+                        <h3>📂 Transversales y PAEC</h3>
+                        <p>Integración de materias, redacción coherente y orden completo conforme a tu rúbrica.</p>
+                    </article>
+                    <article class="card">
+                        <h3>🎮 Juegos Educativos Simples</h3>
+                        <p>Minijuegos y recorridos interactivos sencillos enfocados en proyectos transversales y PAEC.</p>
+                    </article>
+                    <article class="card">
+                        <h3>🤖 Avatares, Animaciones y Video IA</h3>
+                        <p>Avatares generados con IA, animaciones cortas y videos escolares con apoyo de IA.</p>
+                    </article>
+                    <article class="card">
+                        <h3>🎵 Música y Audio</h3>
+                        <p>Pistas de fondo, intros cortas y audio sencillo para videos o exposiciones escolares.</p>
+                    </article>
+                    <article class="card">
+                        <h3>🌐 Trípticos y Web Simple</h3>
+                        <p>Trípticos en Publisher/Canva y páginas web sencillas en HTML, CSS y JavaScript.</p>
+                    </article>
+                </div>
+            </section>
 
-    <main class="services-grid">
-        <div class="card">
-            <h3>📄​ Archivos de Office</h3>
-            <p>Archivos de Word, Excel, PowerPoint, etc. Con formato coherente y redaccion completa</p>
-            
-        </div>
-        <div class="card">
-            <h3>📂 Proyectos Transversales</h3>
-            <p>Unión de materias, redacción coherente y formato listo para rúbrica.</p>
-            
-        </div>
-        <div class="card">
-            <h3>💻 Formateo & Código</h3>
-            <p>Arreglos urgentes en Word (APA), Creacion de Webs (Html, css y js)</p>
-           
-        </div>
-        <div class="card">
-            <h3>📹​ Edicion de Video Simple</h3>
-            <p>Edicion de videos para proyectos simples</p>
-           
-        </div>
-    </main>
+            <section class="samples-section" aria-labelledby="muestras-titulo">
+                <h2 id="muestras-titulo" class="section-heading">Muestras de Trabajo</h2>
+                <p class="section-sub">Ejemplos ilustrativos de presentación, tablas, bases de datos y escenarios de juego.</p>
+                <div class="samples-grid">
+                    <article class="sample-card">
+                        <div class="sample-media is-portrait">
+                            <img
+                                src="assets/mocks/mock-word-portada.svg"
+                                alt="Muestra de portada académica en Word con formato APA"
+                                width="600"
+                                height="760"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </div>
+                        <div class="sample-body">
+                            <span class="sample-tag">Word · Formato APA</span>
+                            <h3 class="sample-title">Portada de Trabajo Académico</h3>
+                            <p class="sample-desc">Ejemplo de portada limpia con jerarquía tipográfica, datos escolares y márgenes ordenados.</p>
+                            <button
+                                type="button"
+                                class="sample-zoom-btn"
+                                data-src="assets/mocks/mock-word-portada.svg"
+                                data-title="Portada de Trabajo Académico (Word · APA)"
+                            >Ampliar muestra</button>
+                        </div>
+                    </article>
 
-    <section class="form-section">
-        <h2>Cotización Exprés</h2>
-        <form onsubmit="sendOrder(event)">
-            <div class="form-group">
-                <label>¿Qué necesitas?</label>
-                <select id="materia" required>
-                    <option value="" disabled selected>Selecciona una opción...</option>
-                    <option value="Matemáticas / Cónicas">Matemáticas / Cónicas ($60)</option>
-                    <option value="Word">Word</option>
-                    <option value="Excel">Excel</option>
-                    <option value="PowerPoint">PowerPoint</option>
-                    <option value="Publisher">Publisher/Triptico</option>
-                    <option value="Canva/Triptico">Canva/Triptico</option>
-                    <option value="Canva/Presentación">Presentacion PDF</option>
-                    <option value="Proyecto Transversal">Proyecto Transversal</option>
-                    <option value="Proyecto Transversal Urgente">Proyecto Transversal (Urgente)</option>
-                    <option value="Otro Servicio">Otro</option>
-                    <option value="Otro Servicio Urgente">Otro (Trabajo urgente)</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label>Instrucciones / Detalles</label>
-                <textarea id="criterios" rows="4" placeholder="Ej: Quiere el paso a paso en hoja blanca con firma..." required></textarea>
-            </div>
-            <button type="submit" class="btn-submit">Enviar a WhatsApp</button>
-        </form>
-    </section>
+                    <article class="sample-card">
+                        <div class="sample-media">
+                            <img
+                                src="assets/mocks/mock-excel-access.svg"
+                                alt="Muestra de tabla con fórmulas en Excel y relaciones en Access y ODB"
+                                width="800"
+                                height="500"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </div>
+                        <div class="sample-body">
+                            <span class="sample-tag">Excel · Access (.accdb / .odb)</span>
+                            <h3 class="sample-title">Tabla con Fórmulas y Base Relacional</h3>
+                            <p class="sample-desc">Ejemplo de hoja de cálculo con gráfica junto a tablas relacionadas y consulta en Access/Base.</p>
+                            <button
+                                type="button"
+                                class="sample-zoom-btn"
+                                data-src="assets/mocks/mock-excel-access.svg"
+                                data-title="Tabla en Excel y Base de Datos (.accdb / .odb)"
+                            >Ampliar muestra</button>
+                        </div>
+                    </article>
+
+                    <article class="sample-card">
+                        <div class="sample-media">
+                            <img
+                                src="assets/mocks/mock-presentacion-portada.svg"
+                                alt="Muestra de portada sobria de presentación en PowerPoint o PDF"
+                                width="800"
+                                height="450"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </div>
+                        <div class="sample-body">
+                            <span class="sample-tag">PowerPoint · PDF</span>
+                            <h3 class="sample-title">Portada de Presentación</h3>
+                            <p class="sample-desc">Ejemplo de diapositiva inicial sobria para exposiciones escolares y proyectos transversales.</p>
+                            <button
+                                type="button"
+                                class="sample-zoom-btn"
+                                data-src="assets/mocks/mock-presentacion-portada.svg"
+                                data-title="Portada de Presentación (PowerPoint / PDF)"
+                            >Ampliar muestra</button>
+                        </div>
+                    </article>
+
+                    <article class="sample-card">
+                        <div class="sample-media">
+                            <img
+                                src="assets/mocks/mock-juego-escenario.avif"
+                                alt="Captura de escenario pixel art de un juego educativo simple"
+                                width="800"
+                                height="489"
+                                loading="lazy"
+                                decoding="async"
+                            >
+                        </div>
+                        <div class="sample-body">
+                            <span class="sample-tag">Juego Educativo Simple · PAEC</span>
+                            <h3 class="sample-title">Escenario Interactivo Escolar</h3>
+                            <p class="sample-desc">Captura real de un escenario 2D diseñado para un juego educativo sencillo de proyecto transversal/PAEC.</p>
+                            <button
+                                type="button"
+                                class="sample-zoom-btn"
+                                data-src="assets/mocks/mock-juego-escenario.avif"
+                                data-title="Escenario de Juego Educativo Simple (PAEC / Transversal)"
+                            >Ampliar muestra</button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section class="form-section" aria-labelledby="cotizacion-titulo">
+                <h2 id="cotizacion-titulo">Cotización Exprés</h2>
+                <p class="form-note">Selecciona el tipo de trabajo y describe qué pide tu docente o rúbrica.</p>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="materia">¿Qué necesitas?</label>
+                        <select id="materia" required>
+                            <option value="" disabled selected>Selecciona una opción...</option>
+                            <optgroup label="Ofimática y Bases de Datos">
+                                <option value="Word / Formato APA">Word / Formato APA</option>
+                                <option value="Excel (.xlsx)">Excel (.xlsx - tablas, fórmulas y gráficas)</option>
+                                <option value="PowerPoint / Presentación PDF">PowerPoint / Presentación PDF</option>
+                                <option value="Access (.accdb)">Access (.accdb)</option>
+                                <option value="LibreOffice Base (.odb)">LibreOffice Base (.odb)</option>
+                                <option value="Publisher / Tríptico / Canva">Publisher / Tríptico / Canva</option>
+                            </optgroup>
+                            <optgroup label="Proyectos Escolares y PAEC">
+                                <option value="Proyecto Transversal">Proyecto Transversal</option>
+                                <option value="Proyecto Transversal (Urgente)">Proyecto Transversal (Urgente)</option>
+                                <option value="Proyecto PAEC">Proyecto PAEC</option>
+                                <option value="Juego Educativo Simple (Transversal / PAEC)">Juego Educativo Simple (Transversal / PAEC)</option>
+                            </optgroup>
+                            <optgroup label="Multimedia, Audio e IA">
+                                <option value="Avatar con IA">Avatar con IA</option>
+                                <option value="Animación Simple">Animación Simple</option>
+                                <option value="Video con IA / Edición Simple">Video con IA / Edición Simple</option>
+                                <option value="Música / Audio para Proyecto">Música / Audio para Proyecto</option>
+                            </optgroup>
+                            <optgroup label="Web y Otros">
+                                <option value="Página Web Simple (HTML, CSS y JS)">Página Web Simple (HTML, CSS y JS)</option>
+                                <option value="Matemáticas / Cónicas ($60)">Matemáticas / Cónicas ($60)</option>
+                                <option value="Otro Servicio">Otro</option>
+                                <option value="Otro Servicio (Urgente)">Otro (Trabajo urgente)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="criterios">Instrucciones / Detalles</label>
+                        <textarea id="criterios" rows="4" placeholder="Ej: Tema, fecha de entrega, formato solicitado o puntos de la rúbrica..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Enviar a WhatsApp</button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <dialog id="previewDialog" class="preview-dialog" aria-labelledby="dialogTitle">
+        <div class="dialog-top">
+            <strong id="dialogTitle">Muestra</strong>
+            <button type="button" id="dialogClose" class="dialog-close">Cerrar</button>
+        </div>
+        <img id="dialogImg" class="dialog-img" src="" alt="">
+    </dialog>
 
     <script>
-        function sendOrder(event) {
-            event.preventDefault();
-            const phoneNumber = "+525631043801"; // Reemplaza por tu número
-            const mat = document.getElementById('materia').value;
-            const crit = document.getElementById('criterios').value;
-            const msg = `¡Kofu.Lab! Urgente:\n📚 *Materia:* ${mat}\n📝 *Detalles:* ${crit}`;
-            window.location.href = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(msg)}`;
-        }
+        (function () {
+            'use strict';
+
+            const form = document.getElementById('orderForm');
+            if (form) {
+                form.addEventListener('submit', function (event) {
+                    event.preventDefault();
+                    const phoneNumber = '525631043801';
+                    const mat = document.getElementById('materia').value;
+                    const crit = document.getElementById('criterios').value.trim();
+                    const msg = `Kofu.Lab:\n- Servicio: ${mat}\n- Detalles: ${crit}`;
+                    window.location.href = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(msg)}`;
+                });
+            }
+
+            const dialog = document.getElementById('previewDialog');
+            const dialogTitle = document.getElementById('dialogTitle');
+            const dialogImg = document.getElementById('dialogImg');
+            const dialogClose = document.getElementById('dialogClose');
+
+            if (dialog && dialogTitle && dialogImg && dialogClose) {
+                document.querySelectorAll('.sample-zoom-btn').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        dialogTitle.textContent = btn.dataset.title || 'Muestra';
+                        dialogImg.src = btn.dataset.src || '';
+                        dialogImg.alt = btn.dataset.title || 'Vista ampliada de muestra';
+                        if (typeof dialog.showModal === 'function') {
+                            dialog.showModal();
+                        } else if (btn.dataset.src) {
+                            window.open(btn.dataset.src, '_blank', 'noopener,noreferrer');
+                        }
+                    });
+                });
+
+                dialogClose.addEventListener('click', function () {
+                    dialog.close();
+                });
+
+                dialog.addEventListener('click', function (event) {
+                    if (event.target === dialog) {
+                        dialog.close();
+                    }
+                });
+            }
+        })();
     </script>
 </body>
 </html>

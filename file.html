@@ -2,50 +2,69 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" sizes="32x32" href="assets/img/kofu-lab.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seleccionar Página</title>
+    <title>Kofu.Lab | Seleccionar Versión</title>
     <style>
         body {
-            font-family: Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
             margin: 0;
+            padding: 16px;
             background-color: #f0f0f0;
         }
         .contenedor {
             text-align: center;
-            background-color: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            background-color: #ffffff;
+            padding: 28px 24px;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+            max-width: 420px;
+            width: 100%;
         }
-        button {
-            padding: 10px 20px;
-            margin: 10px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
+        h1 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+        .btn-link {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
             font-size: 16px;
+            font-weight: 600;
         }
         .btn-index {
-            background-color: #4CAF50;
-            color: white;
+            background-color: #2e7d32;
+            color: #ffffff;
         }
         .btn-lite {
-            background-color: #008CBA;
-            color: white;
+            background-color: #0277bd;
+            color: #ffffff;
+        }
+        .btn-link:focus-visible {
+            outline: 3px solid #111111;
+            outline-offset: 2px;
         }
     </style>
 </head>
 <body>
-
-    <div class="contenedor">
-        <h1>Selecciona una Página</h1>
-        <button class="btn-index" onclick="location.href='Index.html'">Normal</button>
-        <button class="btn-lite" onclick="location.href='lite.html'">Poca Señal</button>
-    </div>
-
+    <main class="contenedor">
+        <h1>Selecciona una Versión</h1>
+        <div class="actions">
+            <a class="btn-link btn-index" href="Kofu_Premium.html">Normal</a>
+            <a class="btn-link btn-lite" href="Kofu_lite.html">Poca Señal</a>
+        </div>
+    </main>
 </body>
 </html>

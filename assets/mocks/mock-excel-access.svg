@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-labelledby="eaTitle">
+  <title id="eaTitle">Muestra de tabla con fórmulas en Excel y relaciones de base de datos en Access/ODB</title>
+
+  <rect width="800" height="500" fill="#09090c"/>
+
+  <!-- PANEL IZQUIERDO: EXCEL (.XLSX) -->
+  <g transform="translate(24, 24)">
+    <rect width="366" height="452" rx="10" fill="#111116" stroke="#27272a" stroke-width="1.5"/>
+    <rect width="366" height="38" rx="10" fill="#18181f"/>
+    <rect y="28" width="366" height="10" fill="#18181f"/>
+    <circle cx="20" cy="19" r="5" fill="#3f3f46"/>
+    <text x="34" y="23" fill="#f4f4f5" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">EXCEL (.xlsx) · CONTROL PAEC</text>
+
+    <!-- Barra de fórmula -->
+    <rect x="14" y="50" width="338" height="28" rx="5" fill="#09090c" stroke="#27272a"/>
+    <text x="24" y="68" fill="#a1a1aa" font-family="ui-monospace, Menlo, monospace" font-size="11">fx</text>
+    <text x="48" y="68" fill="#e4e4e7" font-family="ui-monospace, Menlo, monospace" font-size="11">=SUMA(D2:D6)</text>
+
+    <!-- Tabla -->
+    <g transform="translate(14, 92)" font-family="Arial, sans-serif" font-size="11">
+      <!-- Encabezados columnas -->
+      <rect width="338" height="24" fill="#1f1f27"/>
+      <text x="12" y="16" fill="#a1a1aa" font-weight="700">A · Mes</text>
+      <text x="102" y="16" fill="#a1a1aa" font-weight="700">B · Papel (kg)</text>
+      <text x="198" y="16" fill="#a1a1aa" font-weight="700">C · PET (kg)</text>
+      <text x="278" y="16" fill="#a1a1aa" font-weight="700">D · Total</text>
+
+      <!-- Filas -->
+      <g fill="#e4e4e7">
+        <rect y="24" width="338" height="26" fill="#131319" stroke="#22222b"/>
+        <text x="12" y="41">Enero</text><text x="124" y="41">18.5</text><text x="216" y="41">12.0</text><text x="284" y="41" font-weight="700">30.5</text>
+
+        <rect y="50" width="338" height="26" fill="#0f0f14" stroke="#22222b"/>
+        <text x="12" y="67">Febrero</text><text x="124" y="67">22.0</text><text x="216" y="67">15.5</text><text x="284" y="67" font-weight="700">37.5</text>
+
+        <rect y="76" width="338" height="26" fill="#131319" stroke="#22222b"/>
+        <text x="12" y="93">Marzo</text><text x="124" y="93">25.0</text><text x="216" y="93">19.0</text><text x="284" y="93" font-weight="700">44.0</text>
+
+        <rect y="102" width="338" height="26" fill="#0f0f14" stroke="#22222b"/>
+        <text x="12" y="119">Abril</text><text x="124" y="119">28.5</text><text x="216" y="119">21.5</text><text x="284" y="119" font-weight="700">50.0</text>
+
+        <rect y="128" width="338" height="26" fill="#181820" stroke="#3f3f46"/>
+        <text x="12" y="145" font-weight="700">TOTAL</text><text x="124" y="145" font-weight="700">94.0</text><text x="216" y="145" font-weight="700">68.0</text><text x="280" y="145" fill="#ffffff" font-weight="700">162.0</text>
+      </g>
+    </g>
+
+    <!-- Mini gráfica de barras -->
+    <g transform="translate(14, 274)">
+      <rect width="338" height="156" rx="8" fill="#0b0b0f" stroke="#22222b"/>
+      <text x="16" y="24" fill="#a1a1aa" font-family="Arial, sans-serif" font-size="11" font-weight="700">Recolección mensual (kg)</text>
+      <line x1="20" y1="132" x2="318" y2="132" stroke="#27272a" stroke-width="1"/>
+      <rect x="44" y="88" width="42" height="44" rx="3" fill="#52525b"/>
+      <rect x="112" y="74" width="42" height="58" rx="3" fill="#71717a"/>
+      <rect x="180" y="60" width="42" height="72" rx="3" fill="#a1a1aa"/>
+      <rect x="248" y="46" width="42" height="86" rx="3" fill="#e4e4e7"/>
+      <g fill="#71717a" font-family="ui-monospace, Menlo, monospace" font-size="10" text-anchor="middle">
+        <text x="65" y="146">ENE</text>
+        <text x="133" y="146">FEB</text>
+        <text x="201" y="146">MAR</text>
+        <text x="269" y="146">ABR</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- PANEL DERECHO: ACCESS / LIBREOFFICE BASE (.accdb / .odb) -->
+  <g transform="translate(410, 24)">
+    <rect width="366" height="452" rx="10" fill="#111116" stroke="#27272a" stroke-width="1.5"/>
+    <rect width="366" height="38" rx="10" fill="#18181f"/>
+    <rect y="28" width="366" height="10" fill="#18181f"/>
+    <circle cx="20" cy="19" r="5" fill="#3f3f46"/>
+    <text x="34" y="23" fill="#f4f4f5" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700">ACCESS / BASE (.accdb · .odb)</text>
+
+    <!-- Tabla 1 -->
+    <g transform="translate(18, 66)">
+      <rect width="144" height="150" rx="6" fill="#0b0b0f" stroke="#3f3f46"/>
+      <rect width="144" height="28" rx="6" fill="#27272a"/>
+      <rect y="20" width="144" height="8" fill="#27272a"/>
+      <text x="12" y="18" fill="#f4f4f5" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">tbl_Alumnos</text>
+      <g font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#d4d4d8">
+        <text x="12" y="50" fill="#ffffff" font-weight="700">PK id_alumno</text>
+        <text x="12" y="72">   nombre</text>
+        <text x="12" y="94">   grupo</text>
+        <text x="12" y="116">   turno</text>
+        <text x="12" y="138">   correo</text>
+      </g>
+    </g>
+
+    <!-- Tabla 2 -->
+    <g transform="translate(204, 66)">
+      <rect width="144" height="150" rx="6" fill="#0b0b0f" stroke="#3f3f46"/>
+      <rect width="144" height="28" rx="6" fill="#27272a"/>
+      <rect y="20" width="144" height="8" fill="#27272a"/>
+      <text x="12" y="18" fill="#f4f4f5" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">tbl_Registros</text>
+      <g font-family="ui-monospace, Menlo, monospace" font-size="10.5" fill="#d4d4d8">
+        <text x="12" y="50" fill="#ffffff" font-weight="700">PK id_registro</text>
+        <text x="12" y="72" fill="#e4e4e7">FK id_alumno</text>
+        <text x="12" y="94">   fecha</text>
+        <text x="12" y="116">   material</text>
+        <text x="12" y="138">   cantidad_kg</text>
+      </g>
+    </g>
+
+    <!-- Línea de relación 1 a N -->
+    <path d="M 162 112 L 183 112 L 183 134 L 204 134" fill="none" stroke="#e4e4e7" stroke-width="2"/>
+    <text x="167" y="106" fill="#e4e4e7" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700">1</text>
+    <text x="192" y="150" fill="#e4e4e7" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">∞</text>
+
+    <!-- Vista Consulta SQL / Formulario -->
+    <g transform="translate(18, 242)">
+      <rect width="330" height="188" rx="8" fill="#0b0b0f" stroke="#22222b"/>
+      <text x="14" y="24" fill="#a1a1aa" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700">CONSULTA · qry_ResumenGrupo</text>
+      <rect x="14" y="36" width="302" height="58" rx="5" fill="#131319" stroke="#27272a"/>
+      <text x="22" y="55" fill="#d4d4d8" font-family="ui-monospace, Menlo, monospace" font-size="10.5">SELECT a.grupo, SUM(r.cantidad_kg)</text>
+      <text x="22" y="72" fill="#d4d4d8" font-family="ui-monospace, Menlo, monospace" font-size="10.5">FROM tbl_Alumnos a INNER JOIN tbl_Registros r</text>
+      <text x="22" y="88" fill="#a1a1aa" font-family="ui-monospace, Menlo, monospace" font-size="10.5">GROUP BY a.grupo;</text>
+
+      <!-- Mini tabla resultado -->
+      <rect x="14" y="106" width="302" height="22" fill="#1f1f27"/>
+      <text x="24" y="121" fill="#a1a1aa" font-family="Arial, sans-serif" font-size="11" font-weight="700">Grupo</text>
+      <text x="120" y="121" fill="#a1a1aa" font-family="Arial, sans-serif" font-size="11" font-weight="700">Registros</text>
+      <text x="224" y="121" fill="#a1a1aa" font-family="Arial, sans-serif" font-size="11" font-weight="700">Total (kg)</text>
+
+      <rect x="14" y="128" width="302" height="22" fill="#111116" stroke="#22222b"/>
+      <text x="24" y="143" fill="#e4e4e7" font-family="Arial, sans-serif" font-size="11">401</text>
+      <text x="120" y="143" fill="#e4e4e7" font-family="Arial, sans-serif" font-size="11">14</text>
+      <text x="224" y="143" fill="#ffffff" font-family="Arial, sans-serif" font-size="11" font-weight="700">68.5</text>
+
+      <rect x="14" y="150" width="302" height="22" fill="#0f0f14" stroke="#22222b"/>
+      <text x="24" y="165" fill="#e4e4e7" font-family="Arial, sans-serif" font-size="11">402</text>
+      <text x="120" y="165" fill="#e4e4e7" font-family="Arial, sans-serif" font-size="11">19</text>
+      <text x="224" y="165" fill="#ffffff" font-family="Arial, sans-serif" font-size="11" font-weight="700">93.5</text>
+    </g>
+  </g>
+</svg>

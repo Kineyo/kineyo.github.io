@@ -2,931 +2,63 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" href="imgs/$Dev_Kofu.png" type="image/png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kineyo | Software Developer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --bg-color: #0a0a0e;
-            --surface: #13141c;
-            --surface-hover: #1e202d;
-            --primary: #9b5de5;
-            --secondary: #00f3ff;
-            --text-main: #f1f5f9;
-            --text-muted: #94a3b8;
-            --border: #26293d;
-            --font-sans: 'Inter', sans-serif;
-            --font-mono: 'Fira Code', monospace;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 80px;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: var(--font-sans);
-            line-height: 1.7;
-            overflow-x: hidden;
-            width: 100%;
-        }
-
-        body.no-scroll {
-            overflow: hidden;
-        }
-        .bg-grid {
-            position: fixed;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-image: 
-                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-            background-size: 50px 50px;
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(10, 10, 14, 0.8);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--border);
-            z-index: 1000;
-        }
-
-        .nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 70px;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        .logo {
-            font-family: var(--font-mono);
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--text-main);
-            text-decoration: none;
-        }
-        
-        .logo span { color: var(--primary); }
-
-        .nav-links {
-            display: flex;
-            gap: 30px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-family: var(--font-mono);
-            font-size: 0.9rem;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--secondary);
-        }
-
-        .nav-toggle {
-            display: none;
-            background: transparent;
-            border: 1px solid transparent;
-            cursor: pointer;
-            padding: 8px;
-            z-index: 1001;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 5px;
-            width: 42px;
-            height: 42px;
-            border-radius: 6px;
-            transition: background-color 0.2s ease, border-color 0.2s ease;
-        }
-
-        .nav-toggle:hover, .nav-toggle:focus-visible {
-            background-color: var(--surface-hover);
-            border-color: var(--border);
-            outline: none;
-        }
-
-        .nav-toggle .bar {
-            display: block;
-            width: 22px;
-            height: 2px;
-            background-color: var(--text-main);
-            border-radius: 2px;
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, background-color 0.3s ease;
-        }
-
-        .nav-toggle.active .bar:nth-child(1) {
-            transform: translateY(7px) rotate(45deg);
-            background-color: var(--primary);
-        }
-
-        .nav-toggle.active .bar:nth-child(2) {
-            opacity: 0;
-            transform: scaleX(0);
-        }
-
-        .nav-toggle.active .bar:nth-child(3) {
-            transform: translateY(-7px) rotate(-45deg);
-            background-color: var(--primary);
-        }
-        section {
-            padding: 100px 0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .section-title {
-            font-family: var(--font-mono);
-            font-size: 2rem;
-            margin-bottom: 40px;
-            display: flex;
-            align-items: center;
-        }
-
-        .section-title::after {
-            content: "";
-            height: 1px;
-            flex-grow: 1;
-            background: var(--border);
-            margin-left: 20px;
-        }
-        
-        .section-title span { color: var(--primary); margin-right: 10px; }
-        #inicio {
-            padding-top: 150px;
-        }
-
-        .hero-subtitle {
-            font-family: var(--font-mono);
-            color: var(--secondary);
-            margin-bottom: 20px;
-            font-size: 1.1rem;
-        }
-
-        .hero-title {
-            font-size: 4rem;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 20px;
-            background: linear-gradient(to right, var(--text-main), var(--primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero-desc {
-            color: var(--text-muted);
-            max-width: 600px;
-            font-size: 1.2rem;
-            margin-bottom: 40px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 28px;
-            background: transparent;
-            color: var(--secondary);
-            border: 1px solid var(--secondary);
-            border-radius: 4px;
-            font-family: var(--font-mono);
-            text-decoration: none;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .btn:hover {
-            background: rgba(0, 243, 255, 0.1);
-            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
-            transform: translateY(-2px);
-        }
-        .terminal-container {
-            background: #000;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            overflow: hidden;
-            margin-top: 40px;
-            max-width: 700px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        .terminal-header {
-            background: #1a1a1a;
-            padding: 10px;
-            display: flex;
-            gap: 8px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .term-dot {
-            width: 12px; height: 12px; border-radius: 50%;
-        }
-        .dot-r { background: #ff5f56; }
-        .dot-y { background: #ffbd2e; }
-        .dot-g { background: #27c93f; }
-
-        .terminal-body {
-            padding: 20px;
-            font-family: var(--font-mono);
-            font-size: 0.95rem;
-            color: #a3be8c;
-        }
-        
-        .typewriter-text {
-            border-right: 2px solid var(--primary);
-            white-space: nowrap;
-            overflow: hidden;
-            animation: blink 0.75s step-end infinite;
-        }
-
-        @keyframes blink { 50% { border-color: transparent; } }
-
-        .projects-container {
-            width: 100%;
-        }
-
-        .tabs-header {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 30px;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 10px;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            scrollbar-width: thin;
-            scrollbar-color: var(--border) transparent;
-        }
-
-        .tabs-header::-webkit-scrollbar {
-            height: 4px;
-        }
-
-        .tabs-header::-webkit-scrollbar-thumb {
-            background: var(--border);
-            border-radius: 4px;
-        }
-
-        .tab-btn {
-            flex-shrink: 0;
-            background: transparent;
-            border: none;
-            color: var(--text-muted);
-            font-family: var(--font-mono);
-            font-size: 1rem;
-            padding: 10px 20px;
-            cursor: pointer;
-            transition: all 0.3s;
-            position: relative;
-            white-space: nowrap;
-        }
-
-        .tab-btn:hover {
-            color: var(--secondary);
-        }
-
-        .tab-btn.active {
-            color: var(--primary);
-        }
-
-        .tab-btn.active::after {
-            content: '';
-            position: absolute;
-            bottom: -11px;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: var(--primary);
-        }
-
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.5s ease;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .project-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 30px;
-        }
-
-        .project-img-placeholder {
-            width: 100%;
-            height: 300px;
-            background: #1e1e24;
-            border: 2px dashed var(--border);
-            border-radius: 8px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: var(--text-muted);
-            font-family: var(--font-mono);
-            position: relative;
-            overflow: hidden;
-            transition: border-color 0.3s;
-        }
-
-        .project-img-placeholder:hover {
-            border-color: var(--secondary);
-        }
-
-        .project-img-placeholder i {
-            font-size: 3rem;
-            margin-bottom: 10px;
-            display: block;
-            text-align: center;
-        }
-
-        .project-info h3 {
-            font-size: 2rem;
-            margin-bottom: 15px;
-            color: var(--text-main);
-        }
-
-        .project-desc {
-            background: #0f1115;
-            padding: 20px;
-            border-radius: 6px;
-            margin-bottom: 20px;
-            color: var(--text-muted);
-            border-left: 4px solid var(--primary);
-        }
-
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 30px;
-        }
-
-        .tech-stack span {
-            font-family: var(--font-mono);
-            font-size: 0.8rem;
-            color: var(--secondary);
-            background: rgba(0, 243, 255, 0.1);
-            padding: 5px 10px;
-            border-radius: 4px;
-        }
-
-        .project-links {
-            display: flex;
-            gap: 20px;
-        }
-
-        .project-links a {
-            color: var(--text-main);
-            font-size: 1.5rem;
-            transition: color 0.3s;
-        }
-
-        .project-links a:hover {
-            color: var(--primary);
-        }
-        .contact-box {
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .contact-box h2 {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-        }
-
-        .contact-box p {
-            color: var(--text-muted);
-            margin-bottom: 40px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            border-top: 1px solid var(--border);
-            font-family: var(--font-mono);
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-        .reveal {
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.8s ease-out;
-        }
-
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* ========================================================
-           SECCIÓN SOBRE MÍ
-           ======================================================== */
-        .about-content {
-            display: grid;
-            grid-template-columns: 3fr 2fr;
-            gap: 40px;
-            align-items: center;
-        }
-
-        .about-paragraph {
-            color: var(--text-muted);
-            margin-bottom: 15px;
-            line-height: 1.7;
-        }
-
-        .skills-list {
-            list-style: none;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 20px;
-            font-family: var(--font-mono);
-            font-size: 0.9rem;
-            color: var(--text-muted);
-        }
-
-        .skill-arrow {
-            color: var(--primary);
-            margin-right: 6px;
-        }
-
-        .about-avatar-wrapper {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .about-avatar {
-            width: 100%;
-            max-width: 280px;
-            aspect-ratio: 1;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 2px solid var(--border);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-            transition: border-color 0.3s ease, transform 0.3s ease;
-        }
-
-        .about-avatar:hover {
-            border-color: var(--secondary);
-            transform: scale(1.02);
-        }
-
-        .about-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        /* ========================================================
-           RESPONSIVE - TABLETS Y TELÉFONOS (<= 768px)
-           ======================================================== */
-        @media (max-width: 768px) {
-            html {
-                scroll-padding-top: 70px;
-            }
-
-            section {
-                padding: 60px 0;
-                min-height: auto;
-            }
-
-            .section-title {
-                font-size: 1.6rem;
-                margin-bottom: 30px;
-            }
-
-            .section-title::after {
-                margin-left: 15px;
-            }
-
-            /* --- Navbar Móvil --- */
-            .nav-toggle {
-                display: flex;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 70px;
-                left: 0;
-                width: 100%;
-                background: rgba(10, 10, 14, 0.97);
-                backdrop-filter: blur(15px);
-                -webkit-backdrop-filter: blur(15px);
-                flex-direction: column;
-                align-items: center;
-                gap: 0;
-                padding: 15px 0 25px 0;
-                border-bottom: 1px solid var(--border);
-                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
-                opacity: 0;
-                visibility: hidden;
-                transform: translateY(-20px);
-                transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
-                            transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
-                            visibility 0.3s;
-                pointer-events: none;
-            }
-
-            .nav-links.active {
-                opacity: 1;
-                visibility: visible;
-                transform: translateY(0);
-                pointer-events: all;
-            }
-
-            .nav-links li {
-                width: 100%;
-                text-align: center;
-            }
-
-            .nav-links a {
-                display: block;
-                padding: 14px 20px;
-                font-size: 1.05rem;
-                letter-spacing: 0.5px;
-            }
-
-            .nav-links a:hover,
-            .nav-links a:active {
-                color: var(--primary);
-                background: rgba(155, 93, 229, 0.08);
-            }
-
-            /* --- Hero Inicio --- */
-            #inicio {
-                padding-top: 105px;
-                min-height: auto;
-            }
-
-            .hero-subtitle {
-                font-size: 1rem;
-                margin-bottom: 14px;
-            }
-
-            .hero-title {
-                font-size: 2.6rem;
-                margin-bottom: 14px;
-                line-height: 1.15;
-            }
-
-            h2.hero-title {
-                font-size: 1.75rem;
-                line-height: 1.25;
-            }
-
-            .hero-desc {
-                font-size: 1.05rem;
-                margin-bottom: 30px;
-                line-height: 1.6;
-            }
-
-            /* --- Terminal --- */
-            .terminal-container {
-                margin-top: 30px;
-                max-width: 100%;
-            }
-
-            .terminal-body {
-                padding: 15px 16px;
-                font-size: 0.85rem;
-                overflow-x: auto;
-                -webkit-overflow-scrolling: touch;
-            }
-
-            /* --- Sobre Mí --- */
-            .about-content {
-                grid-template-columns: 1fr;
-                gap: 30px;
-            }
-
-            .about-avatar-wrapper {
-                order: -1;
-                margin-bottom: 5px;
-            }
-
-            .about-avatar {
-                max-width: 200px;
-            }
-
-            /* --- Proyectos --- */
-            .tabs-header {
-                gap: 8px;
-                padding-bottom: 10px;
-                margin-bottom: 25px;
-            }
-
-            .tab-btn {
-                padding: 8px 16px;
-                font-size: 0.9rem;
-            }
-
-            .tab-btn.active::after {
-                bottom: -11px;
-            }
-
-            .project-layout {
-                grid-template-columns: 1fr;
-                gap: 24px;
-                padding: 24px 20px;
-            }
-
-            .project-img-placeholder {
-                height: 240px;
-            }
-
-            .project-info h3 {
-                font-size: 1.6rem;
-                margin-bottom: 12px;
-            }
-
-            .project-desc {
-                padding: 16px;
-                font-size: 0.95rem;
-                margin-bottom: 18px;
-            }
-
-            .tech-stack {
-                gap: 8px;
-                margin-bottom: 22px;
-            }
-
-            .tech-stack span {
-                font-size: 0.78rem;
-                padding: 4px 9px;
-            }
-
-            .project-links {
-                gap: 20px;
-            }
-
-            .project-links a {
-                font-size: 1.4rem;
-            }
-
-            /* --- Contacto --- */
-            .contact-box h2 {
-                font-size: 2rem;
-                margin-bottom: 16px;
-            }
-
-            .contact-box p {
-                font-size: 1rem;
-                margin-bottom: 30px;
-            }
-
-            /* Animación más suave en móvil */
-            .reveal {
-                transform: translateY(25px);
-                transition: all 0.6s ease-out;
-            }
-        }
-
-        /* ========================================================
-           RESPONSIVE - TELÉFONOS (<= 480px)
-           ======================================================== */
-        @media (max-width: 480px) {
-            .container {
-                padding: 0 16px;
-            }
-
-            .nav-content {
-                height: 62px;
-                padding: 0 16px;
-            }
-
-            .logo {
-                font-size: 1.25rem;
-            }
-
-            .nav-links {
-                top: 62px;
-                padding: 12px 0 20px 0;
-            }
-
-            .nav-links a {
-                padding: 12px 16px;
-                font-size: 1rem;
-            }
-
-            section {
-                padding: 45px 0;
-            }
-
-            #inicio {
-                padding-top: 85px;
-            }
-
-            .section-title {
-                font-size: 1.35rem;
-                margin-bottom: 20px;
-            }
-
-            .hero-subtitle {
-                font-size: 0.9rem;
-                margin-bottom: 10px;
-            }
-
-            .hero-title {
-                font-size: 2rem;
-                margin-bottom: 10px;
-            }
-
-            h2.hero-title {
-                font-size: 1.35rem;
-                line-height: 1.3;
-            }
-
-            .hero-desc {
-                font-size: 0.95rem;
-                margin-bottom: 24px;
-            }
-
-            .btn {
-                display: inline-block;
-                width: 100%;
-                max-width: 280px;
-                text-align: center;
-                padding: 12px 20px;
-                font-size: 0.92rem;
-            }
-
-            .terminal-container {
-                margin-top: 24px;
-            }
-
-            .terminal-header {
-                padding: 8px 12px;
-            }
-
-            .term-dot {
-                width: 10px;
-                height: 10px;
-            }
-
-            .terminal-body {
-                padding: 12px;
-                font-size: 0.78rem;
-            }
-
-            /* --- Sobre Mí --- */
-            .about-avatar {
-                max-width: 160px;
-            }
-
-            .about-paragraph {
-                font-size: 0.92rem;
-                margin-bottom: 12px;
-            }
-
-            .skills-list {
-                gap: 8px;
-                font-size: 0.82rem;
-                margin-top: 15px;
-            }
-
-            /* --- Proyectos --- */
-            .tabs-header {
-                gap: 6px;
-                padding-bottom: 8px;
-                margin-bottom: 18px;
-            }
-
-            .tab-btn {
-                padding: 7px 12px;
-                font-size: 0.82rem;
-            }
-
-            .tab-btn.active::after {
-                bottom: -9px;
-            }
-
-            .project-layout {
-                padding: 16px 14px;
-                gap: 16px;
-                border-radius: 10px;
-            }
-
-            .project-img-placeholder {
-                height: 180px;
-                border-radius: 6px;
-            }
-
-            .project-info h3 {
-                font-size: 1.3rem;
-                margin-bottom: 10px;
-            }
-
-            .project-desc {
-                padding: 12px 14px;
-                font-size: 0.88rem;
-                margin-bottom: 14px;
-                border-left-width: 3px;
-            }
-
-            .tech-stack {
-                gap: 6px;
-                margin-bottom: 16px;
-            }
-
-            .tech-stack span {
-                font-size: 0.72rem;
-                padding: 3px 7px;
-            }
-
-            .project-links {
-                gap: 18px;
-            }
-
-            .project-links a {
-                font-size: 1.3rem;
-            }
-
-            /* --- Contacto --- */
-            .contact-box h2 {
-                font-size: 1.65rem;
-                margin-bottom: 12px;
-            }
-
-            .contact-box p {
-                font-size: 0.9rem;
-                margin-bottom: 22px;
-            }
-
-            footer {
-                padding: 24px 16px;
-                font-size: 0.82rem;
-            }
-        }
-
-        /* ========================================================
-           RESPONSIVE - DISPOSITIVOS MUY ESTRECHOS (<= 350px)
-           ======================================================== */
-        @media (max-width: 350px) {
-            .skills-list {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-title {
-                font-size: 1.75rem;
-            }
-
-            h2.hero-title {
-                font-size: 1.2rem;
-            }
-
-            .logo {
-                font-size: 1.15rem;
-            }
-        }
-    </style>
+    <title>Portafolio Kineyo</title>
+    <meta name="description" content="Portafolio de Kineyo: modelos Sparse MoE, agentes de Inteligencia Artificial 100% locales y software nativo en Rust, C++20, C, Lua, Python y Kotlin.">
+    <meta name="theme-color" content="#0a0a0e">
+    <link rel="canonical" href="https://kineyo.github.io/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:url" content="https://kineyo.github.io/">
+    <meta property="og:title" content="Kineyo | Desarrollador de IA Local y Sistemas">
+    <meta property="og:description" content="Modelos Sparse MoE, agentes de Inteligencia Artificial 100% offline y sistemas nativos en Rust, C++20, C, Lua, Python y Kotlin.">
+    <meta property="og:image" content="https://kineyo.github.io/assets/img/og-preview.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Kineyo | Desarrollador de IA Local y Sistemas">
+    <meta name="twitter:description" content="Modelos Sparse MoE, agentes de IA 100% locales y sistemas de alto rendimiento.">
+    <meta name="twitter:image" content="https://kineyo.github.io/assets/img/og-preview.jpg">
+
+    <link rel="icon" href="assets/img/favicon.ico" sizes="any">
+    <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Person",
+            "name": "Kineyo",
+            "url": "https://kineyo.github.io/",
+            "image": "https://kineyo.github.io/assets/img/avatar.avif",
+            "jobTitle": "Desarrollador de IA Local y Sistemas",
+            "sameAs": [
+                "https://github.com/Kineyo",
+                "https://huggingface.co/shebxyd"
+            ]
+        }
+    </script>
 </head>
 <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+    <div class="bg-grid" aria-hidden="true"></div>
 
-    <div class="bg-grid"></div>
-
-    <nav>
-        <div class="nav-content">
-            <a href="#" class="logo">Portafolio <span>Kineyo</span></a>
-            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú de navegación">
+    <header class="site-header">
+        <nav class="nav-content" aria-label="Navegación principal">
+            <a href="#inicio" class="logo">Portafolio <span>Kineyo</span></a>
+            <button
+                type="button"
+                class="nav-toggle"
+                id="navToggle"
+                aria-label="Abrir menú de navegación"
+                aria-expanded="false"
+                aria-controls="navLinks"
+            >
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
@@ -934,361 +66,144 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="#inicio">Inicio</a></li>
                 <li><a href="#sobre-mi">Sobre Mí</a></li>
+                <li><a href="#stack">Lenguajes</a></li>
                 <li><a href="#proyectos">Proyectos</a></li>
                 <li><a href="#contacto">Contacto</a></li>
             </ul>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
-    <main class="container">
-        <section id="inicio" class="reveal">
+    <main id="contenido-principal" class="container">
+        <section id="inicio" class="hero-section">
             <p class="hero-subtitle">Hola, mi nombre es</p>
             <h1 class="hero-title">Kineyo.</h1>
-            <h2 class="hero-title" style="color: var(--text-muted);">Construyo agentes de Inteligencia Artificial.</h2>
+            <h2 class="hero-tagline">Construyo modelos, agentes de IA local y sistemas de alto rendimiento.</h2>
             <p class="hero-desc">
-                Soy un desarrollador de software de 17 años especializado en la creación de Agentes de Inteligencia Artificial, usando modelos de ollama y arquitectura llama.cpp. Actualmente, estoy enfocado en construir Agentes ligeros y centrados en la eficiencia y experiencia del usuario.
+                Desarrollador enfocado en Inteligencia Artificial 100% offline y software nativo para entornos Edge y escritorio. Diseño desde arquitecturas Sparse MoE en PyTorch hasta motores híbridos en Rust, C++20, C11, Lua y Kotlin sobre llama.cpp y Ollama.
             </p>
-            <div>
-                <a href="#proyectos" class="btn">Ver mis proyectos</a>
+            <div class="hero-actions">
+                <a href="#proyectos" class="btn btn-primary">Ver mis proyectos</a>
+                <a href="https://github.com/Kineyo" target="_blank" rel="noopener noreferrer" class="btn">
+                    <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                        <path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                    </svg>
+                    GitHub
+                </a>
             </div>
 
             <div class="terminal-container">
-                <div class="terminal-header">
+                <div class="terminal-header" aria-hidden="true">
                     <div class="term-dot dot-r"></div>
                     <div class="term-dot dot-y"></div>
                     <div class="term-dot dot-g"></div>
                 </div>
                 <div class="terminal-body">
-                    <span style="color: #61afef;">kineyo</span><span style="color: var(--text-muted);"> @ </span><span style="color: #e06c75;">portafolio</span><span style="color: var(--text-main);">:~$</span>
-                    <span id="typewriter" class="typewriter-text"></span>
+                    <span class="term-user">kineyo</span><span class="term-at"> @ </span><span class="term-host">portafolio</span><span class="term-prompt">:~$</span>
+                    <span id="typewriter" class="typewriter-text">Kaze-MoE</span>
                 </div>
             </div>
         </section>
+
         <section id="sobre-mi" class="reveal">
             <h2 class="section-title"><span>01.</span> Sobre Mí</h2>
             <div class="about-content">
                 <div class="about-text">
                     <p class="about-paragraph">
-                        Hola, soy Kineyo, un apasionado por la programación y la Inteligencia Artificial. Mi interés por la creación de Agentes de Inteligencia Artificial nació cuando descubrí cómo automatizar tareas usando modelos de Ollama.
+                        Hola, soy Kineyo, desarrollador de software especializado en Inteligencia Artificial local y arquitectura de sistemas. Mi trabajo gira en torno a llevar modelos de lenguaje, visión y automatización fuera de la nube para que corran con privacidad y baja latencia en hardware cotidiano.
                     </p>
                     <p class="about-paragraph">
-                        Tengo 17 años y mi enfoque principal es la creación de agentes de Inteligencia Artificial para automatizar diversas tareas de forma más sencilla.
+                        He construido desde modelos fundacionales Sparse Mixture-of-Experts entrenados desde cero (Kaze-MoE) hasta aplicaciones nativas en Rust, C11, C++20, Lua y Kotlin para Linux/Wayland y Android ARM64, siempre priorizando eficiencia en memoria y experiencia directa para el usuario.
                     </p>
-                    <p class="about-paragraph">
-                        Estos son algunos de los lenguajes con los que he estado trabajando recientemente y con los que estoy familiarizado:
-                    </p>
-                    <ul class="skills-list">
-                        <li><span class="skill-arrow">▹</span> Python</li>
-                        <li><span class="skill-arrow">▹</span> PyInstaller</li>
-                        <li><span class="skill-arrow">▹</span> Ollama</li>
-                        <li><span class="skill-arrow">▹</span> C++</li>
-                        <li><span class="skill-arrow">▹</span> HTML, CSS & JS</li>
-                        <li><span class="skill-arrow">▹</span> Kotlin</li>
+                    <ul class="about-highlights">
+                        <li><span class="skill-arrow" aria-hidden="true">▹</span> Inferencia 100% Offline</li>
+                        <li><span class="skill-arrow" aria-hidden="true">▹</span> Modelos Sparse MoE & GGUF</li>
+                        <li><span class="skill-arrow" aria-hidden="true">▹</span> Motores Nativos Rust / C++20</li>
+                        <li><span class="skill-arrow" aria-hidden="true">▹</span> Edge AI en Linux y Android</li>
                     </ul>
                 </div>
                 <div class="about-avatar-wrapper">
                     <div class="about-avatar">
-                        <img src="imgs/kineyo.jpeg" alt="Perfil">
+                        <img
+                            src="assets/img/avatar.avif"
+                            alt="Avatar de Kineyo"
+                            width="360"
+                            height="360"
+                            loading="lazy"
+                            decoding="async"
+                        >
                     </div>
                 </div>
             </div>
+        </section>
+
+        <section id="stack" class="reveal">
+            <h2 class="section-title"><span>02.</span> Lenguajes y Stack Técnico</h2>
+            <p class="section-intro">
+                Análisis real de los lenguajes empleados en mis repositorios propios de GitHub (filtrando dependencias externas). Haz clic en cualquier lenguaje para filtrar los proyectos relacionados.
+            </p>
+            <div id="languagesGrid" class="languages-grid"></div>
+            <div id="techGroupsGrid" class="tech-groups-grid"></div>
         </section>
 
         <section id="proyectos" class="reveal">
-            <h2 class="section-title"><span>02.</span> Algunos de mis proyectos</h2>
-            
-            <div class="projects-container">
-                <div class="tabs-header">
-                    <button class="tab-btn active" onclick="openTab(event, 'proj-kofu')">Proyecto_Kofu</button>
-                    <button class="tab-btn" onclick="openTab(event, 'proj-Hino')">Proyecto_Hino</button>
-                    <button class="tab-btn" onclick="openTab(event, 'proj-Nara')">Proyecto_Nara</button>
-                    <button class="tab-btn" onclick="openTab(event, 'proj-55sh')">55shG4M_CPP</button>
-                    <button class="tab-btn" onclick="openTab(event, 'proj-Kroma')">Proyecto_Kroma</button>
-                    <button class="tab-btn" onclick="openTab(event, 'proj-Kiru')">Proyecto_Kiru</button>
-                </div>
-                <div id="proj-kofu" class="tab-content active">
-                    <div class="project-layout">
-                        <div class="project-img-placeholder" style="border: none; padding: 0;">
-                            <img src="imgs/Kofu.png" alt="Proyecto Kofu" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
-                        </div>
-                        <div class="project-info">
-                            <h3 class="hero-subtitle">Proyecto Destacado</h3>
-                            <h3>Proyecto_Kofu</h3>
-                            <div class="project-desc">
-                                Una Inteligencia Artificial local diseñada para crear archivos directamente en tu computadora sin necesidad de conectarse a internet. Este proyecto utiliza el motor de Ollama (gemma4) y está enfocado al ámbito profesional, actualmente en fase de producción y desarrollo beta.
-                            </div>
-                            <div class="tech-stack">
-                                <span>Python</span>
-                                <span>Ollama</span>
-                                <span>Gemma4</span>
-                                <span>IA Local</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/Kineyo/Proyecto_Kofu" target="_blank" rel="noopener noreferrer" title="Ver Código"><i class="fa-brands fa-github"></i></a>
-                                <a href="#" title="Demo / Enlace"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="proj-Hino" class="tab-content">
-                    <div class="project-layout">
-                        <div class="project-img-placeholder" style="border: none; padding: 0;">
-                            <img src="imgs/Hino.png" alt="Hino" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
-                        </div>
-                        <div class="project-info">
-                            <h3 class="hero-subtitle">Bifurcación de Kofu</h3>
-                            <h3>Proyecto_Hino</h3>
-                            <div class="project-desc">
-                                Un Agente de IA especializado en generar documentos y es la bifurcación de Kofu con menos módulos siendo un Agente Experimental. Su principal característica es que no cuenta con módulos de filtrado ni de seguridad y la forma en la que sirve los puertos es más optimizada para correr en computadoras menos potentes y dejar espacio para los cerebros.
-                            </div>
-                            <div class="tech-stack">
-                                <span>Python</span>
-                                <span>Office</span>
-                                <span>Ollama</span>                                 
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/kineyo/Proyecto_Kofu/tree/LarIA-(Beta)" target="_blank" rel="noopener noreferrer" title="Ver Código"><i class="fa-brands fa-github"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="proj-Nara" class="tab-content">
-                    <div class="project-layout">
-                        <div class="project-img-placeholder" style="border: none; padding: 0;">
-                            <img src="imgs/Nara.jpeg" alt="Proyecto Nara" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
-                        </div>
-                        <div class="project-info">
-                            <h3 class="hero-subtitle">IA Portátil</h3>
-                            <h3>Proyecto_Nara</h3>
-                            <div class="project-desc">
-                                Un Agente de Inteligencia Artificial escrito en Kotlin que usa la arquitectura llama.cpp para correr modelos de forma local usando archivos .GGUF sin necesidad de servidores ni suscripciones. Tiene habilidades de hacer llamadas a funciones del sistema usando etiquetas Regex.
-                            </div>
-                            <div class="tech-stack">
-                                <span>Kotlin</span>
-                                <span>Java</span>
-                                <span>Llama.cpp</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/kineyo/Kofu_Mobile" target="_blank" rel="noopener noreferrer" title="Ver Código"><i class="fa-brands fa-github"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="proj-55sh" class="tab-content">
-                    <div class="project-layout">
-                        <div class="project-img-placeholder" style="border: none; padding: 0;">
-                            <img src="imgs/gato.jpg" alt="Proyecto" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
-                        </div>
-                        <div class="project-info">
-                            <h3 class="hero-subtitle">Juego Independiente</h3>
-                            <h3>55shG4M</h3>
-                            <div class="project-desc">
-                                Un juego desarrollado íntegramente en C++. El proyecto está en constante evolución y su código fuente es completamente abierto para estudio. Es un excelente ejemplo de manejo de memoria y lógica de videojuegos desde cero sin motores gráficos pesados.
-                            </div>
-                            <div class="tech-stack">
-                                <span>C++</span>
-                                <span>Game Development</span>
-                                <span>Open Source</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/kineyo/55shG4M-" target="_blank" rel="noopener noreferrer" title="Ver Código"><i class="fa-brands fa-github"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="proj-archivos" class="tab-content">
-                    <div class="project-layout">
-                        <div class="project-img-placeholder" style="border: none; padding: 0;">
-                            <img src="imgs/shebxyd-pixel.png" alt="Archivos" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
-                        </div>
-                        <div class="project-info">
-                            <h3 class="hero-subtitle">IA Móvil</h3>
-                            <h3>Proyecto_Nara</h3>
-                            <div class="project-desc">
-                                Una IA local que corre de forma 100% offline usando la arquitectura de llama.cpp con capacidades de ejecución y con habilidades de control de dispositivos usando corrutinas y etiquetas regex.
-                            </div>
-                            <div class="tech-stack">
-                                <span>llama.cpp</span>
-                                <span>GGUF</span>
-                                <span>Kotlin</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://kineyo.github.io/" target="_blank" rel="noopener noreferrer" title="Visitar Sitio"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div id="proj-Kroma" class="tab-content">
-                    <div class="project-layout">
-                        <div class="project-img-placeholder" style="border: none; padding: 0;">
-                            <img src="imgs/Kroma.jpeg" alt="Proyecto Kroma" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
-                        </div>
-                        <div class="project-info">
-                            <h3 class="hero-subtitle">Suite Automatizada de edición</h3>
-                            <h3>Proyecto_Kroma</h3>
-                            <div class="project-desc">
-                                Una suite con herramientas de edición de fotos y videos impulsada por FFmpeg y modelos vision para elegir clips y fotos. Está conformada por 3 Agentes: Riku, Miro y Kroma.
-                            </div>
-                            <div class="tech-stack">
-                                <span>Python</span>
-                                <span>ffmpeg</span>
-                                <span>Ollama</span>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://github.com/kineyo/Project_Kroma" target="_blank" rel="noopener noreferrer" title="Ver Código"><i class="fa-brands fa-github"></i></a>
-                                <a href="#" target="_blank" rel="noopener noreferrer" title="Visitar Sitio"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div id="proj-Kiru" class="tab-content">
-                    <div class="project-layout">
-                        <div class="project-img-placeholder" style="border: none; padding: 0;">
-                            <img src="imgs/Kiru.png" alt="Proyecto Kiru" style="width: 100%; height: 100%; object-fit: cover; border-radius: 8px;">
-                        </div>
-                        <div class="project-info">
-                            <h3 class="hero-subtitle">Agente de Pentesting</h3>
-                            <h3>Proyecto_Kiru</h3>
-                            <div class="project-desc">
-                                Un prototipo de Agente optimizado para pruebas de pentesting usando un cerebro de 4b sin censura conectado a bases de datos públicas de vulnerabilidades como 'PayloadAllThings' y con una interfaz de sandbox con acceso a la terminal usando un script intermediario de Python.
-                            </div>
-                            <div class="tech-stack">
-                                <span>Ollama</span>
-                                <span>Python</span>
-                                <span>Bash</span>
-                            </div>
-                                <b>[Debido a la naturaleza caótica del proyecto no está en GitHub y aún es experimental]</b>
-                            <div class="project-links">
-                                <a href="https://drive.google.com/drive/folders/1qLJFFd-neOVMQcY96NDx9w6utbANCbvM?usp=sharing" target="_blank" rel="noopener noreferrer" title="Ver Código"><i class="fa-brands fa-github"></i></a>
-                                <a href="#" target="_blank" rel="noopener noreferrer" title="Visitar Sitio"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+            <h2 class="section-title"><span>03.</span> Proyectos</h2>
+            <p class="section-intro">
+                Proyectos públicos propios escaneados desde GitHub, abarcando modelos fundacionales, asistentes locales, exocórtex nativos, herramientas de seguridad y sistemas Linux.
+            </p>
+            <div class="projects-toolbar">
+                <div id="projectFilters" class="filter-group" role="group" aria-label="Filtrar proyectos por categoría"></div>
             </div>
+            <div id="projectsStatusBar" class="projects-status-bar" aria-live="polite"></div>
+            <div id="projectsGrid" class="projects-grid"></div>
+            <noscript>
+                <p class="empty-projects">
+                    Activa JavaScript para explorar el catálogo interactivo o visita directamente
+                    <a href="https://github.com/Kineyo" target="_blank" rel="noopener noreferrer">github.com/Kineyo</a>.
+                </p>
+            </noscript>
         </section>
+
         <section id="contacto" class="reveal">
             <div class="contact-box">
-                <p class="hero-subtitle">Contacto</p>
+                <p class="hero-subtitle">04. Contacto</p>
                 <h2>Ponte en contacto</h2>
                 <p>
-                Actualmente estoy buscando nuevas oportunidades y mi bandeja de entrada siempre está abierta. Ya sea que tengas una propuesta de proyecto o una pregunta, haré todo lo posible para responderte!
+                    Actualmente estoy abierto a colaboraciones técnicas, proyectos de IA local, desarrollo de sistemas y nuevas oportunidades. ¡Haré todo lo posible para responderte!
                 </p>
-                <a href="https://t.me/p9aw_fehxe" target="_blank" rel="noopener noreferrer" class="btn">Telegram</a>
+                <div class="contact-actions">
+                    <a href="https://github.com/Kineyo" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                            <path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+                        </svg>
+                        GitHub
+                    </a>
+                    <a href="https://huggingface.co/shebxyd" target="_blank" rel="noopener noreferrer" class="btn">
+                        <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6m0 0v6m0-6L10 14M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5" />
+                        </svg>
+                        Hugging Face
+                    </a>
+                    <a href="https://t.me/p9aw_fehxe" target="_blank" rel="noopener noreferrer" class="btn">
+                        <svg class="icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z" />
+                        </svg>
+                        Telegram
+                    </a>
+                </div>
             </div>
         </section>
-
     </main>
 
-    <footer>
-        <p>Diseñado y Construido por kineyo</p>
-        <p style="font-size: 0.8rem; margin-top: 10px;">
-            <a href="https://github.com/Kineyo" target="_blank" rel="noopener noreferrer" style="color: var(--primary); text-decoration: none;"><i class="fa-brands fa-github"></i> GitHub</a>
-        </p>
+    <footer class="site-footer">
+        <p>Diseñado y construido por Kineyo</p>
+        <div class="footer-links">
+            <a href="https://github.com/Kineyo" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="https://huggingface.co/shebxyd" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+            <a href="https://t.me/p9aw_fehxe" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
     </footer>
 
-    <script>
-        function openTab(evt, tabId) {
-            const tabContents = document.getElementsByClassName("tab-content");
-            for (let i = 0; i < tabContents.length; i++) {
-                tabContents[i].classList.remove("active");
-            }
-            const tabBtns = document.getElementsByClassName("tab-btn");
-            for (let i = 0; i < tabBtns.length; i++) {
-                tabBtns[i].classList.remove("active");
-            }
-
-            document.getElementById(tabId).classList.add("active");
-            evt.currentTarget.classList.add("active");
-        }
-
-        const words = ['ollama', 'llama.cpp', 'python', 'html', 'css', 'js', 'web'];
-        let wordIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        const typewriterEl = document.getElementById("typewriter");
-
-        function typeWriter() {
-            const currentWord = words[wordIndex];
-            
-            if (isDeleting) {
-                typewriterEl.innerHTML = currentWord.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typewriterEl.innerHTML = currentWord.substring(0, charIndex + 1);
-                charIndex++;
-            }
-
-            let typeSpeed = isDeleting ? 50 : 150;
-
-            if (!isDeleting && charIndex === currentWord.length) {
-                typeSpeed = 1500;
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                wordIndex = (wordIndex + 1) % words.length;
-                typeSpeed = 500;
-            }
-
-            setTimeout(typeWriter, typeSpeed);
-        }
-        setTimeout(typeWriter, 1000);
-
-        // Menú Hamburguesa para Móviles
-        const navToggle = document.getElementById('navToggle');
-        const navLinks = document.getElementById('navLinks');
-
-        if (navToggle && navLinks) {
-            navToggle.addEventListener('click', (e) => {
-                e.stopPropagation();
-                navToggle.classList.toggle('active');
-                navLinks.classList.toggle('active');
-                document.body.classList.toggle('no-scroll');
-            });
-
-            // Cerrar menú al hacer clic en un enlace
-            navLinks.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    navToggle.classList.remove('active');
-                    navLinks.classList.remove('active');
-                    document.body.classList.remove('no-scroll');
-                });
-            });
-
-            // Cerrar menú al hacer clic fuera del menú
-            document.addEventListener('click', (e) => {
-                if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
-                    navToggle.classList.remove('active');
-                    navLinks.classList.remove('active');
-                    document.body.classList.remove('no-scroll');
-                }
-            });
-        }
-
-        function revealOnScroll() {
-            const reveals = document.querySelectorAll('.reveal');
-            
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                    }
-                });
-            }, {
-                threshold: 0.08
-            });
-
-            reveals.forEach(reveal => {
-                observer.observe(reveal);
-            });
-        }
-
-        document.addEventListener('DOMContentLoaded', revealOnScroll);
-    </script>
+    <script defer src="js/data.js"></script>
+    <script defer src="js/main.js"></script>
 </body>
 </html>
